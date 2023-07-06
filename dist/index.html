@@ -48,8 +48,25 @@
         }
         else
         {
-          url += ( new RegExp(/v1/).test(location.pathname)) ? "r_v1" : "r_v2";
+          if( new RegExp(/v1/).test(location.pathname))
+           { url += "r_v1" }
+           else if (new RegExp(/v2/).test(location.pathname))
+           { url += "r_v2" }
+           else
+           { url += "r_v3" }
         }
+
+        var version = window.location.href.match(/v([\d]+)/i)[0];
+        var links = document.getElementsByClassName("page-scroll");
+        for (var i = 0; i < links.length; i++) {
+          old_href = links.item(i).href;
+          if (old_href === undefined) continue;
+
+          links.item(i).href = old_href.replace(/v([\d]+)/i,version)
+        }
+
+        var test_swagger_link = document.getElementById('test_swagger');
+        test_swagger_link.href = test_swagger_link.href.replace(/v([\d]+)/i,version);
       }
 
       hljs.configure({
@@ -132,7 +149,7 @@
                     <a class="page-scroll" href="/docs/v2/#errors">Errors</a>
                 </li>
                 <li style="background-color: #772953;">
-                    <a href="/swagger/v1/" style="color: #fff">Test BY Swagger UI</a>
+                    <a href="/swagger/v2/" style="color: #fff" id="test_swagger">Test BY Swagger UI</a>
                 </li>
             </ul>
         </div>
